@@ -9,6 +9,8 @@ import {
     is,
     literal,
     minLength,
+    minValue,
+    nullable,
     number,
     object,
     optional,
@@ -62,7 +64,11 @@ export const InputSliderSchema = object({
     type: literal("slider"),
     min: number(),
     max: number(),
-    step: optional(number()),
+    // Accepts `null` because Svelte 4's `bind:value` on `<input type="number">`
+    // writes `null` when the input is cleared; the renderer falls back to 1.
+    step: optional(
+        nullable(number("step should be a number", [minValue(0, "step should not be negative")])),
+    ),
 });
 export const InputNoteFromFolderSchema = object({
     type: literal("note"),

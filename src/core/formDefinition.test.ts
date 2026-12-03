@@ -72,11 +72,16 @@ describe("isInputSlider", () => {
         expect(isInputSlider({ type: "slider", min: 0, max: 100, step: 5 })).toBe(true);
     });
 
+    it("should accept a null step (Svelte empty-number-input shape)", () => {
+        expect(isInputSlider({ type: "slider", min: 0, max: 10, step: null })).toBe(true);
+    });
+
     it("should return false for invalid inputSlider objects", () => {
         expect(isInputSlider({ type: "slider" })).toBe(false);
         expect(isInputSlider({ type: "slider", min: "0", max: 10 })).toBe(false);
         expect(isInputSlider({ type: "select", min: 0, max: 10 })).toBe(false);
         expect(isInputSlider({ type: "slider", min: 0, max: 10, step: "0.5" })).toBe(false);
+        expect(isInputSlider({ type: "slider", min: 0, max: 10, step: -1 })).toBe(false);
     });
 });
 
