@@ -78,6 +78,7 @@ describe("isInputSlider", () => {
         expect(isInputSlider({ type: "select", min: 0, max: 10 })).toBe(false);
         expect(isInputSlider({ type: "slider", min: 0, max: 10, step: "0.5" })).toBe(false);
         expect(isInputSlider({ type: "slider", min: 0, max: 10, step: -1 })).toBe(false);
+        expect(isInputSlider({ type: "slider", min: 0, max: 10, step: 0 })).toBe(false);
     });
 
     // Regression tests from the adversarial review on PR #470.

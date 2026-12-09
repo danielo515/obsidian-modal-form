@@ -333,11 +333,20 @@
                                     <label for={step_id}>Step</label>
                                     <input
                                         type="number"
-                                        bind:value={field.input.step}
+                                        value={field.input.step ?? ""}
                                         placeholder="1"
                                         step="any"
                                         min="0"
                                         id={step_id}
+                                        on:input={(e) => {
+                                            const raw = e.currentTarget.value;
+                                            if (field.input.type !== "slider") return;
+                                            if (raw === "") {
+                                                delete field.input.step;
+                                            } else {
+                                                field.input.step = Number(raw);
+                                            }
+                                        }}
                                     />
                                 </div>
                             {:else if field.input.type === "note"}

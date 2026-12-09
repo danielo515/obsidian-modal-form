@@ -10,7 +10,6 @@ import {
     literal,
     minLength,
     minValue,
-    nullable,
     number,
     object,
     optional,
@@ -64,11 +63,12 @@ export const InputSliderSchema = object({
     type: literal("slider"),
     min: number(),
     max: number(),
-    // Accepts `null` because Svelte 4's `bind:value` on `<input type="number">`
-    // writes `null` when the input is cleared; the renderer falls back to 1.
-    step: optional(
-        nullable(number("step should be a number", [minValue(0, "step should not be negative")])),
-    ),
+    // Strict-positive: `minValue(0)` is inclusive, and HTML silently falls back
+    // to 1 for `step="0"` or negative, so anything <= 0 is a misleading no-op.
+    // The builder UI writes `undefined` on an empty input, so `null` never
+    // reaches the schema — it is rejected here as well, to keep the persisted
+    // shape consistent (two equivalent definitions must look the same on disk).
+    step: optional(number("step should be a number", [minValue(Number.EPSILON, "step must be positive")])),
 });
 export const InputNoteFromFolderSchema = object({
     type: literal("note"),
