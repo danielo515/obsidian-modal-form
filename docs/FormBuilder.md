@@ -162,6 +162,13 @@ builder("example-rating-form")
   .slider({ name: "rating", label: "Rating", min: 0, max: 5 })
 ```
 
+Pass an optional `step` to control the increment (defaults to 1):
+
+```typescript
+builder("example-rating-form")
+  .slider({ name: "rating", label: "Rating", min: 0, max: 5, step: 0.5 })
+```
+
 ### tag
 
 Adds a tag selection field.
